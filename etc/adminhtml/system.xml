@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="echopay" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>EchoPay</label>
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable EchoPay</label>
+                    <options>
+                        <option label="Yes">1</option>
+                        <option label="No">0</option>
+                    </options>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                </field>
+                <field id="environment" translate="label" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Environment</label>
+                    <options>
+                        <option label="Development">dev</option>
+                        <option label="Production">prod</option>
+                    </options>
+                </field>
+                <field id="api_key" translate="label,comment" type="password" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API Key</label>
+                    <comment>Your EchoPay API Key for authentication</comment>
+                </field>
+                <field id="webhook_secret" translate="label,comment" type="password" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Webhook Secret</label>
+                    <comment>Your EchoPay webhook secret for signature verification</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

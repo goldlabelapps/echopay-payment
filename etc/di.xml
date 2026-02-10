@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Payment\Model\Config">
+        <arguments>
+            <argument name="methods" xsi:type="array">
+                <item name="echopay" xsi:type="string">Echopay\Payment\Model\Payment\Echopay</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="EchopayFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="string">echopay</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">Magento\Payment\Block\Info</argument>
+            <argument name="valueHandlerPool" xsi:type="object">EchopayValueHandlerPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="EchopayValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">EchopayConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="EchopayConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Magento\Framework\App\Config\ScopeConfigInterface</argument>
+        </arguments>
+    </virtualType>
+    
+    <type name="Echopay\Payment\Service\EchopayApiService">
+        <arguments>
+            <argument name="httpClient" xsi:type="object">Magento\Framework\HTTP\Client\Curl</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="scopeConfig" xsi:type="object">Magento\Framework\App\Config\ScopeConfigInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Echopay\Payment\Model\Payment\Echopay">
+        <arguments>
+            <argument name="echopayApiService" xsi:type="object">Echopay\Payment\Service\EchopayApiService</argument>
+        </arguments>
+    </type>
+
+    <type name="Echopay\Payment\Controller\Payment\Create">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session</argument>
+            <argument name="echopayApiService" xsi:type="object">Echopay\Payment\Service\EchopayApiService</argument>
+            <argument name="jsonHelper" xsi:type="object">Magento\Framework\Json\Helper\Data</argument>
+        </arguments>
+    </type>
+
+    <type name="Echopay\Payment\Controller\Payment\Callback">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session</argument>
+            <argument name="echopayApiService" xsi:type="object">Echopay\Payment\Service\EchopayApiService</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="quoteManagement" xsi:type="object">Magento\Quote\Model\QuoteManagement</argument>
+            <argument name="orderService" xsi:type="object">Magento\Sales\Model\Service\OrderService</argument>
+        </arguments>
+    </type>
+</config>

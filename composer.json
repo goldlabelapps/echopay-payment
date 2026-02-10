@@ -1,0 +1,42 @@
+{
+    "name": "echopay/module-payment",
+    "description": "EchoPay Payment Module - Direct bank transfer payment gateway integration for Magento 2",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "EchoPay Team",
+            "email": "support@echopay.com",
+            "homepage": "https://www.echopay.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": ">=102.0.0",
+        "magento/module-checkout": "*",
+        "magento/module-config": "*",
+        "magento/module-payment": "*",
+        "magento/module-sales": "*"
+    },
+    "keywords": [
+        "magento2",
+        "payment",
+        "bank-transfer",
+        "direct-debit"
+    ],
+    "homepage": "https://www.echopay.com",
+    "support": {
+        "email": "support@echopay.com",
+        "issues": "https://github.com/echopay/magento2-payment-module/issues",
+        "docs": "https://docs.echopay.com/magento2"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Echopay\\Payment\\": ""
+        }
+    }
+}

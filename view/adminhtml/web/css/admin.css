@@ -1,0 +1,10 @@
+/**
+ * EchoPay Admin Styles
+ */
+
+.echopay-logo {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin-bottom: 20px;
+}

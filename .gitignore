@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Icon must end with two \r
+Icon
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*~# Backup files/test-output/# Test outputcoverage/# Coverage*.swo*.swp# Other.env.*.env# Env filesnode_modules/# Node.idea/# PHPStorm/JetBrains*.log# Logs/pub/media//pub/static//var//generated/# Magento generatedcomposer.lock/vendor/# Composer.vscode/# VS Code

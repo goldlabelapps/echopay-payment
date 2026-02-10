@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <link src="Echopay_Payment::js/jquery-prototype-compat.js"/>
+        <css src="Echopay_Payment::css/admin.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.logo">
+            <arguments>
+                <argument name="logo_url" xsi:type="string">Echopay_Payment::images/echopay_logo.png</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

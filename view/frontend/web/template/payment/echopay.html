@@ -1,0 +1,21 @@
+<!-- Echopay Payment Method Template -->
+<div class="payment-method" data-bind="css: {'_active': isChecked()}">
+    <div class="payment-method-title field choice">
+        <input type="radio" name="payment[method]" class="radio"
+            data-bind="attr: {'id': getCode()}, value: getCode(), checked: isChecked, click: selectPaymentMethod" />
+        <label data-bind="attr: {'for': getCode()}" class="label">
+            <span data-bind="text: getTitle()"></span>
+        </label>
+    </div>
+    <div class="payment-method-content" data-bind="visible: isChecked, css: {_active: isChecked()}">
+        <p>Make a fast and secure payment direct from your bank account
+            No need to share card details.</p>
+        <div style="text-align: right;">
+            <button type="button" class="action primary" data-bind="click: proceedToEchopay"
+                style="padding: 15px 18px; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; background-color: #002a67;">
+                <img data-bind="attr: {src: getLogoUrl()}" alt="EchoPay" style="width: 24px; height: 24px;" />
+                Pay Now
+            </button>
+        </div>
+    </div>
+</div>
