@@ -6,7 +6,7 @@ Direct bank transfer payment gateway integration for Magento 2.
 
 - **Module Name**: Echopay_Payment
 - **Type**: magento2-module
-- **Version**: 1.0.0
+- **Version**: 1.0.1
 - **Package**: echopay/module-payment
 
 ## Features
@@ -482,11 +482,3 @@ Authorization: Basic base64(api_key:)
 ## Support
 
 For issues or questions about this module, please contact the EchoPay development team.
-
-## License
-
-See the root repository LICENSE file for license information.
-
----
-
-**Note**: This module is currently located within the Magento codebase. See the root [README.md](../../../../../../../../README.md) for information about the overall project structure.
