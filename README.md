@@ -1,5 +1,7 @@
 # EchoPay Payment Module for Magento 2
 
+[Packagist](https://packagist.org/packages/echopay/module-payment)
+
 Direct bank transfer payment gateway integration for Magento 2.
 
 - **Module Name**: Echopay_Payment
